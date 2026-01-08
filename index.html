@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me & You | Gourmet Dining by Molly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35; 
+            --secondary: #FFB627; 
+            --accent: #2EC4B6;
+            --dark: #011627;
+            --light: #FDFFFC;
+        }
+
+        * { box-sizing: border-box; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background: var(--light); color: var(--dark); }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; background: white; box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--primary); text-decoration: none; font-weight: bold; }
+        .nav-links a { text-decoration: none; color: var(--dark); margin-left: 15px; font-weight: 600; font-size: 14px; }
+
+        /* HERO SECTION */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 20px;
+        }
+
+        /* OWNER SECTION */
+        .owner-section { padding: 80px 8%; background: #fff; text-align: center; }
+        .owner-profile {
+            width: 220px; height: 220px; border-radius: 50%; border: 8px solid var(--secondary);
+            object-fit: cover; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* MENU GRID */
+        .menu-section { padding: 80px 8%; text-align: center; background: #fdfdfd; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); padding: 20px; border: 1px solid #eee; }
+        .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 20px; }
+        .price { color: var(--primary); font-weight: bold; font-size: 1.3rem; margin: 10px 0; display: block; }
+
+        /* BOOKING SECTION */
+        .booking-section { background: var(--dark); color: white; padding: 80px 8%; text-align: center; border-radius: 40px 40px 0 0; }
+        .booking-form { max-width: 500px; margin: 30px auto; background: rgba(255,255,255,0.1); padding: 30px; border-radius: 20px; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px; border: none; font-family: 'Poppins'; }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; 
+            background: #25d366; color: white; padding: 15px 25px; 
+            border-radius: 50px; text-decoration: none; font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); z-index: 1001;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .btn-main { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 50px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; width: 100%; font-family: 'Poppins'; }
+        .btn-main:hover { transform: scale(1.02); background: var(--secondary); color: var(--dark); }
+
+        footer { background: #000; color: #fff; padding: 60px 8%; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Me & You.</a>
+        <div class="nav-links">
+            <a href="#about">About Molly</a>
+            <a href="#menu">Menu</a>
+            <a href="#book">Book Table</a>
+            <a href="#location">Find Us</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="margin-top: 60px;">
+        <h1 style="font-family: 'Playfair Display';">Luxury Taste, Home Prices.</h1>
+        <p>Serving Kampala, Mukono, Lugazi, Wakiso, Mpigi & the World.</p>
+    </header>
+
+    <section class="owner-section" id="about">
+        <img src="C:\Users\Carol\Downloads\WhatsApp Image 2026-01-08 at 1.08.36 PM.jpeg" class="owner-profile" alt="Molly">
+        <h2 style="font-family: 'Playfair Display'; font-size: 32px;">Meet Molly</h2>
+        <p style="max-width: 600px; margin: 0 auto; font-style: italic;">"I started this kitchen to bring people together. Every plate we serve is a piece of our heart. We don't just cook; we create memories."</p>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <h2 style="font-family: 'Playfair Display'; font-size: 35px;">Our Profitable Favorites</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="C:\Users\Carol\Downloads\WhatsApp Image 2026-01-08 at 1.24.36 PM.jpeg">
+                <h3>Royal Beef Luwombo</h3>
+                <span class="price">UGX 15,000</span>
+                <button class="btn-main" onclick="order('Beef Luwombo', 15000)">Order Online</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500">
+                <h3>Mixed Grill Muchomo (XL)</h3>
+                <span class="price">UGX 45,000</span>
+                <button class="btn-main" onclick="order('Muchomo', 45000)">Order Online</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=500">
+                <h3>Whole Fried Tilapia</h3>
+                <span class="price">UGX 30,000</span>
+                <button class="btn-main" onclick="order('Fish', 30000)">Order Online</button>
+            </div>
+            <div class="card">
+                <img src="C:\Users\Carol\Downloads\WhatsApp Image 2026-01-08 at 1.31.29 PM.jpeg">
+                <h3>Special Breakfast Katogo</h3>
+                <span class="price">UGX 8,000</span>
+                <button class="btn-main" onclick="order('Katogo', 8000)">Order Online</button>
+            </div>
+            <div class="card">
+                <img src="C:\Users\Carol\Downloads\WhatsApp Image 2026-01-08 at 1.38.27 PM.jpeg">
+                <h3>Supreme Beef Samosas (7pcs)</h3>
+                <span class="price">UGX 14,000</span>
+                <button class="btn-main" onclick="order('Samosas', 14000)">Order Online</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section" id="book">
+        <h2 style="font-family: 'Playfair Display'; color: var(--secondary);">Reserve Your Table</h2>
+        <p>Avoid the wait—book a spot for your family or a date!</p>
+        <div class="booking-form">
+            <input type="text" id="custName" placeholder="Enter Your Name">
+            <input type="number" id="custSize" placeholder="How many people?">
+            <select id="timeSlot">
+                <option>Breakfast (8:00 AM - 11:00 AM)</option>
+                <option>Lunch (1:00 PM - 3:00 PM)</option>
+                <option>Dinner (7:00 PM - 10:00 PM)</option>
+            </select>
+            <button class="btn-main" onclick="processBooking()">Confirm My Table</button>
+        </div>
+    </section>
+
+    <section id="location" style="padding: 80px 8%; text-align: center;">
+        <h2 style="font-family: 'Playfair Display';">Visit Our Cozy Spot</h2>
+        <p>Kavule Street, Bweyogerere, along Bukasa Road</p>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.742468356834!2d32.6588!3d0.3544!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMjEnMTUuOCJOIDMywrAzOSczMS43IkU!5e0!3m2!1sen!2sug!4v1630000000000" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <a href="https://wa.me/256786660280" class="whatsapp-float" target="_blank">
+        💬 WhatsApp Molly
+    </a>
+
+    <footer>
+        <h2>Me & You Restaurant</h2>
+        <p>📞 0786660280 | 📧 monica8maggie@gmail.com</p>
+        <p>Delivering to Kampala | Mukono | Lugazi | Wakiso | Mpigi</p>
+        <p style="margin-top: 30px; font-size: 10px;">© 2026 Developed by Molly</p>
+    </footer>
+
+    <script>
+        function order(item, price) {
+            let zone = prompt("Which district are we delivering to? (Kampala, Mukono, Lugazi, Wakiso, or Mpigi)");
+            if(zone) {
+                let qty = prompt("How many " + item + " do you want?");
+                if(qty && !isNaN(qty)) {
+                    let total = (qty * price) + 5000;
+                    alert("ORDER RECEIVED!\n\nTotal: UGX " + total.toLocaleString() + " (Includes delivery)\n\nMonica will call you shortly to confirm!");
+                }
+            }
+        }
+
+        function processBooking() {
+            let name = document.getElementById('custName').value;
+            let size = document.getElementById('custSize').value;
+            if(name && size) {
+                alert("RESERVATION SUCCESSFUL!\n\nName: " + name + "\nTable for: " + size + "\n\nSee you soon at Molly's Kitchen!");
+            } else {
+                alert("Please fill in your details to book a table.");
+            }
+        }
+    </script>
+</body>
+</html>
